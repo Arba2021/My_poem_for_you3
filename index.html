@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>براء - قصيدة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Amiri', 'Noto Sans Arabic', serif;
+            background: url('hans-xWbmzVpkBSI-unsplash.jpg') center center / cover no-repeat fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 15px;
+            padding-top: 30px;
+            padding-bottom: 30px;
+            color: #e8e8e8;
+            position: relative;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Simplified stars - much lighter */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: twinkle 8s infinite;
+            will-change: transform, opacity;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Moon effect - simplified */
+        .moon {
+            position: fixed;
+            top: 80px;
+            left: 80px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), rgba(200, 150, 255, 0.2));
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+            z-index: 0;
+            animation: moonGlow 15s ease-in-out infinite;
+            opacity: 0.7;
+            will-change: transform, opacity;
+        }
+
+        @keyframes moonGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: transparent;
+            border-radius: 0;
+            padding: 50px 60px;
+            margin: 0 auto;
+            box-shadow: none;
+            border: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 55px;
+            color: #ffffff;
+            text-shadow: 
+                0 0 30px rgba(255, 255, 255, 0.9),
+                0 0 50px rgba(200, 150, 255, 0.8),
+                0 2px 15px rgba(0, 0, 0, 0.9);
+            letter-spacing: 3px;
+            position: relative;
+            padding-bottom: 25px;
+            animation: titlePulse 6s ease-in-out infinite;
+            will-change: transform, filter;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { 
+                transform: scale(1);
+                filter: brightness(1);
+            }
+            50% { 
+                transform: scale(1.01);
+                filter: brightness(1.1);
+            }
+        }
+
+        .title::before {
+            content: '✦';
+            position: absolute;
+            right: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            animation: sparkle 4s ease-in-out infinite;
+            text-shadow: 
+                0 0 15px rgba(255, 255, 255, 0.9),
+                0 0 30px rgba(200, 150, 255, 0.8);
+        }
+
+        .title::after {
+            content: '✦';
+            position: absolute;
+            left: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            animation: sparkle 4s ease-in-out infinite 2s;
+            text-shadow: 
+                0 0 15px rgba(255, 255, 255, 0.9),
+                0 0 30px rgba(200, 150, 255, 0.8);
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: translateY(-50%) scale(0.8); }
+            50% { opacity: 1; transform: translateY(-50%) scale(1.1); }
+        }
+
+        .title-decoration {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), rgba(220, 180, 255, 0.9), rgba(255, 255, 255, 0.8), transparent);
+            border-radius: 2px;
+            box-shadow: 
+                0 0 20px rgba(255, 255, 255, 0.6),
+                0 0 40px rgba(200, 150, 255, 0.5);
+        }
+
+        .poem-section {
+            margin-bottom: 35px;
+            padding: 35px 30px;
+            border-radius: 0;
+            background: transparent;
+            border: none;
+            position: relative;
+            overflow: visible;
+        }
+
+        .verse {
+            font-size: 1.6rem;
+            line-height: 2.6;
+            margin-bottom: 18px;
+            text-align: right;
+            color: #ffffff;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-shadow: 
+                0 0 20px rgba(255, 255, 255, 0.8),
+                0 0 40px rgba(200, 150, 255, 0.7),
+                0 2px 15px rgba(0, 0, 0, 0.95);
+            position: relative;
+        }
+
+        .verse::first-letter {
+            font-size: 1.2em;
+            color: #ffffff;
+            text-shadow: 
+                0 0 30px rgba(255, 255, 255, 0.9),
+                0 0 50px rgba(200, 150, 255, 0.8);
+        }
+
+        /* Enhanced Responsive design for mobile */
+        @media (max-width: 768px) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            body {
+                padding: 10px;
+                align-items: flex-start;
+                padding-top: 20px;
+                padding-bottom: 20px;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .moon {
+                top: 20px;
+                left: 20px;
+                width: 60px;
+                height: 60px;
+                animation: none;
+                opacity: 0.6;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .title {
+                font-size: 2.8rem;
+                margin-bottom: 35px;
+                letter-spacing: 2px;
+                animation: none;
+            }
+
+            .title::before,
+            .title::after {
+                font-size: 1.2rem;
+                right: -30px;
+                left: -30px;
+                animation: none;
+            }
+
+            .verse {
+                font-size: 1.3rem;
+                line-height: 2.2;
+                margin-bottom: 15px;
+                letter-spacing: 1px;
+            }
+
+            .poem-section {
+                padding: 25px 20px;
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 8px;
+                padding-top: 15px;
+                padding-bottom: 15px;
+            }
+
+            .moon {
+                top: 15px;
+                left: 15px;
+                width: 50px;
+                height: 50px;
+            }
+
+            .container {
+                padding: 25px 18px;
+            }
+
+            .title {
+                font-size: 2.2rem;
+                margin-bottom: 30px;
+                letter-spacing: 1.5px;
+                padding-bottom: 20px;
+            }
+
+            .title::before,
+            .title::after {
+                font-size: 1rem;
+                right: -25px;
+                left: -25px;
+            }
+
+            .verse {
+                font-size: 1.15rem;
+                line-height: 2;
+                margin-bottom: 12px;
+                letter-spacing: 0.8px;
+            }
+
+            .poem-section {
+                padding: 22px 18px;
+                margin-bottom: 25px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .title {
+                font-size: 1.9rem;
+            }
+
+            .verse {
+                font-size: 1.05rem;
+                line-height: 1.9;
+            }
+
+            .container {
+                padding: 22px 15px;
+            }
+        }
+
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="moon"></div>
+    
+    <div class="container">
+        <h1 class="title">براء</h1>
+        
+        <div class="poem-section">
+            <div class="verse">كلُّ صباحٍ أستيقظُ باكيًا،</div>
+            <div class="verse">وكلُّ ليلٍ أنامُ شاكِيًا.</div>
+            <div class="verse">قلبي يئنُّ، وروحي تنوح،</div>
+            <div class="verse">براء... فبدونكِ، لا روح.</div>
+        </div>
+
+        <div class="poem-section">
+            <div class="verse">كلُّ نَفَسٍ يُنادي اسمكِ،</div>
+            <div class="verse">وكلُّ دمعٍ يَحنُّ لحُبِّكِ.</div>
+            <div class="verse">لا طعامٌ يُسكِّنُ الجَوى،</div>
+            <div class="verse">ولا نومٌ يُنسيني النَّوى.</div>
+        </div>
+
+        <div class="poem-section">
+            <div class="verse">فقط اللهُ يُهَدِّئُ ألمي،</div>
+            <div class="verse">وبرحمتِهِ يَشفِي سَقمي.</div>
+            <div class="verse">أرفعُ يديّ بدعاءٍ حزين،</div>
+            <div class="verse">يا الله، أعدْ إليَّ براء من الحنين.</div>
+        </div>
+
+        <div class="poem-section">
+            <div class="verse">اغفري لي يا براء ذنبي،</div>
+            <div class="verse">فوجعي من وجعِكِ يُصيبُ قلبي.</div>
+            <div class="verse">أطلبُ عفوَكِ وعفوَ أُمِّكِ الكريم،</div>
+            <div class="verse">وقبلَ كلِّ شيءٍ، عفوَ اللهِ العظيم.</div>
+        </div>
+
+        <div class="poem-section">
+            <div class="verse">إيماني بالله لا يَزول،</div>
+            <div class="verse">فهو الشافي، وهو المأمول.</div>
+            <div class="verse">دموعي، صلاتي، كلُّ دعاء،</div>
+            <div class="verse">ترتفعُ إليه في الرجاء.</div>
+        </div>
+
+        <div class="poem-section">
+            <div class="verse">براء، قلبي لكِ للأبد،</div>
+            <div class="verse">في كلِّ سجودٍ، في كلِّ ورد.</div>
+            <div class="verse">فالحبُّ الطاهرُ لا يفنى،</div>
+            <div class="verse">إذا اللهُ سَمِعَ البُكَا والدُّعَا.</div>
+        </div>
+
+        <div class="poem-section">
+            <div class="verse">سأنتظرُ تحتَ سَمائِهِ،</div>
+            <div class="verse">بأملٍ لا يُغادرُ فُؤادِي.</div>
+            <div class="verse">قمري، حُبي، دعائي إلى الله،</div>
+            <div class="verse">دَوْمًا وأبدًا... يا براء.</div>
+        </div>
+    </div>
+
+    <script>
+        // Create minimal stars - much lighter version
+        const starsContainer = document.getElementById('stars');
+        const isMobile = window.innerWidth <= 768;
+        
+        // Very minimal star count for performance
+        const starCount = isMobile ? 20 : 40;
+        const starSizes = [1, 2, 3];
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = starSizes[Math.floor(Math.random() * starSizes.length)];
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 8 + 's';
+            star.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Remove any parallax effects that cause automatic movement
+        // No scroll event listeners that cause repositioning
+
+        // Disable animations on mobile for better performance
+        if (isMobile) {
+            // Stop all animations on mobile
+            const style = document.createElement('style');
+            style.textContent = `
+                * {
+                    animation: none !important;
+                    transition: none !important;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    </script>
+</body>
+</html>
